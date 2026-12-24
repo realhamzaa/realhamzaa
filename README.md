@@ -1,6 +1,6 @@
 # HAMZA ABUSERRIYA
 
-I build web and mobile applications for Arabic-speaking communities. I’m particularly interested in how software can keep working when internet access is unreliable, from checking a household’s aid allocation to recording a sale.
+I build software for Arabic-speaking communities. My projects explore how field teams can work with limited connectivity, how students find course materials and how people keep track of payments.
 
 [Selected projects](#selected-projects) · [Engineering notes](#engineering-notes) · [بالعربية](#بالعربية)
 
@@ -18,19 +18,17 @@ Several collection centres can share one local server. At the distribution desk,
 
 | Project | What you can explore | Built with |
 | --- | --- | --- |
-| [QBook Campus](https://github.com/realhamzaa/QBook-Campus) | Find a university course, browse its material and follow a publisher upload. | Next.js, TypeScript, MySQL, R2 |
-| [Hyper Market](https://github.com/realhamzaa/Hyper-Market-POS) | Follow a basket through checkout, a stock update and a refund on a local device. | Flutter, Provider, SQLite |
-| [QPay Demo](https://github.com/realhamzaa/QPay-Demo) | Trace a fictional wallet registration through validation and administrative review. | PHP, MySQL, JavaScript |
-| [Hot Shark](https://github.com/realhamzaa/Hot-Shark) | See how a bilingual Telegram bot schedules notifications and handles unavailable data sources. | Python, FastAPI, SQLAlchemy |
+| [QPay Demo](https://github.com/realhamzaa/QPay-Demo) | Follow a fictional wallet registration from the first form to administrative review. | PHP, MySQL, JavaScript |
+| [QBook Campus](https://github.com/realhamzaa/QBook-Campus) | Search university courses and follow a publisher upload from the browser to object storage. | Next.js, TypeScript, MySQL, R2 |
 
 ## Engineering notes
 
-**What if a sale stops halfway through?** [Hyper Market](https://github.com/realhamzaa/Hyper-Market-POS/blob/main/lib/providers/invoice_provider.dart) writes the receipt and its items in separate steps. In [Hyper Pro](https://github.com/realhamzaa/hyperPro/blob/main/lib/database/daos/sales_dao.dart), a Drift transaction keeps those writes together.
+**How do centres check earlier deliveries?** OHON uses [assistance history](https://github.com/realhamzaa/OHON/blob/master/app/Modules/Distribution/Services/AssistanceHistory.php) to account for changes in household membership when reviewing previous aid.
 
-**How does course search change across stacks?** Compare the [PHP search endpoint](https://github.com/realhamzaa/QBook-Web/blob/main/api/search.php) with the [Next.js route](https://github.com/realhamzaa/QBook-Campus/blob/main/app/api/search/route.ts). Both turn a student's query into a list of approved courses.
+**What happens to a search query?** The [QBook search route](https://github.com/realhamzaa/QBook-Campus/blob/main/app/api/search/route.ts) returns up to 20 approved courses in alphabetical order. An empty query returns an empty list.
 
 ## بالعربية
 
-أطوّر تطبيقات ويب وهاتف للمستخدمين الناطقين بالعربية. أهتم خصوصًا باستمرار العمل عند ضعف الاتصال بالإنترنت، من تسليم المساعدات عبر شبكة محلية إلى تسجيل المبيعات على جهاز المتجر.
+أطوّر تطبيقات تخدم المستخدمين الناطقين بالعربية. يتصدّر المعرض [نظام توزيع المساعدات](https://github.com/realhamzaa/OHON/blob/master/README.ar.md) الذي يتيح لفرق التوزيع العمل عبر شبكة محلية عند ضعف الإنترنت.
 
-يمكنك البدء من [دليل نظام توزيع المساعدات](https://github.com/realhamzaa/OHON/blob/master/README.ar.md)، أو استعراض [مكتبة المساقات الجامعية](https://github.com/realhamzaa/QBook-Campus) و[مشروع نقطة البيع](https://github.com/realhamzaa/Hyper-Market-POS).
+ومن مشاريعي أيضًا [نموذج المحفظة الإلكترونية](https://github.com/realhamzaa/QPay-Demo) و[مكتبة المساقات الجامعية](https://github.com/realhamzaa/QBook-Campus).
